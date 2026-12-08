@@ -57,9 +57,9 @@ export function LineChart({ title, unit, series, x, height = 120, min, max }: { 
           <polyline key={s.name} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={s.values.map((v, i) => `${px(i)},${py(v)}`).join(' ')} />
         ))}
         {n > 0 &&
-          series.map((s) => (
-            <text key={s.name} x={px(n - 1) + 4} y={py(s.values[n - 1] ?? 0) + 3} className="end-label">
-              {(s.values[n - 1] ?? 0).toFixed(0)}
+          endLabels(series.map((s) => ({ name: s.name, v: s.values[n - 1] ?? 0, y: py(s.values[n - 1] ?? 0) }))).map((l) => (
+            <text key={l.name} x={px(n - 1) + 4} y={l.y + 3} className="end-label">
+              {l.v.toFixed(0)}
             </text>
           ))}
         {hover !== null && n > 0 && (
@@ -88,3 +88,10 @@ export function LineChart({ title, unit, series, x, height = 120, min, max }: { 
 /** Dark-surface categorical slots 1 & 2 (validated palette). */
 export const SERIES_1 = '#338ced';
 export const SERIES_2 = '#e76624';
+
+/** Spread end labels so they never overlap (min 10px apart). */
+function endLabels(ls: { name: string; v: number; y: number }[]) {
+  const sorted = [...ls].sort((a, b) => a.y - b.y);
+  for (let i = 1; i < sorted.length; i++) if (sorted[i].y - sorted[i - 1].y < 10) sorted[i] = { ...sorted[i], y: sorted[i - 1].y + 10 };
+  return sorted;
+}

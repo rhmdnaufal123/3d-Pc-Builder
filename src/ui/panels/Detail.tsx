@@ -124,7 +124,7 @@ export function DetailPanel() {
         <div className="row wrap">
           {assist !== 'manual' && (
             <button className="primary" disabled={!free.length} onClick={() => actions.installItem(item.id)}>
-              Install{free.length ? ` → ${slotLabel(free[0].slot)}` : ''}
+              Install{free.length ? ` in ${slotLabel(free[0].slot)}` : ''}
             </button>
           )}
           {assist !== 'manual' &&

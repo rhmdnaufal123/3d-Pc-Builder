@@ -6,6 +6,7 @@ import { UPGRADES, xpForLevel } from '../../game/career';
 import { THEMES } from '../../engine/environment';
 import { Badge, Bar, Empty, Seg, Stars, Thumb } from '../common/ui';
 import { CATEGORY_LABEL } from '../../types/hardware';
+import { Icon } from '../common/Icon';
 
 type Tab = 'orders' | 'inventory' | 'upgrades' | 'history';
 
@@ -19,7 +20,7 @@ export function CareerScreen() {
       <div className="page">
         <header className="page-head">
           <button className="icon-btn" onClick={() => actions.go('menu')}>
-            ←
+            <Icon name="back" />
           </button>
           <h2>Career</h2>
         </header>
@@ -44,13 +45,13 @@ export function CareerScreen() {
     <div className="page career">
       <header className="page-head">
         <button className="icon-btn" onClick={() => actions.go('menu')} aria-label="Menu">
-          ←
+          <Icon name="back" />
         </button>
         <h2>PC Shop · Day {c.day}</h2>
         <div className="grow" />
-        <button onClick={() => actions.go('store')}>🛒 Store</button>
+        <button onClick={() => actions.go('store')}><Icon name="cart" /> Store</button>
         <button className="primary" onClick={() => actions.go('workshop')}>
-          🔧 Workbench
+          <Icon name="wrench" /> Workbench
         </button>
       </header>
       <div className="stats-row">
@@ -75,7 +76,7 @@ export function CareerScreen() {
           </b>
         </div>
         <button className="stat action" onClick={() => actions.dialog({ kind: 'confirm', title: 'End the day?', text: `Rent of ${formatPrice(40 + c.upgrades.length * 10)} is due. The store restocks, new customers arrive and open orders past their deadline expire.`, yes: 'End day', onYes: actions.endDay })}>
-          🌙 End day
+          <Icon name="moon" /> End day
         </button>
       </div>
       <Seg<Tab>
@@ -111,7 +112,7 @@ export function CareerScreen() {
                 <div className="grow" />
                 <button onClick={() => actions.go('workshop')}>Go to workbench</button>
                 <button className="primary" onClick={actions.deliver}>
-                  📦 Deliver
+                  <Icon name="box" /> Deliver
                 </button>
                 <button className="danger" onClick={() => actions.dialog({ kind: 'confirm', title: 'Abandon order?', text: 'You lose 4 reputation. Parts stay in your inventory.', yes: 'Abandon', onYes: actions.abandonOrder })}>
                   Abandon

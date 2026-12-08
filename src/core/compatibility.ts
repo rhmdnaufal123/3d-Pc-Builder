@@ -251,7 +251,7 @@ export function checkBuild(b: Build): Issue[] {
     if (headersNeeded > p.mb.specs.fanHeaders) add('warning', 'fan-headers', `${headersNeeded} fans/pumps but only ${p.mb.specs.fanHeaders} fan headers – a fan hub/splitter is needed.`);
   }
   if (p.pcCase) {
-    const intake = p.fans.filter((f) => f.direction === 'intake').length + (p.cooler?.specs.radiatorMm && b.radiatorMount === 'front' ? 1 : 0);
+    const intake = p.fans.filter((f) => f.direction === 'intake').length + (p.cooler?.specs.radiatorMm && b.radiatorMount !== 'top' ? 1 : 0);
     const exhaust = p.fans.filter((f) => f.direction === 'exhaust').length;
     if (p.fans.length === 0 && !p.cooler?.specs.radiatorMm) add('warning', 'no-case-fans', 'No case fans – hot air will build up inside the case.');
     else if (intake === 0) add('warning', 'no-intake', 'No intake fans – negative pressure pulls dust through every gap.');

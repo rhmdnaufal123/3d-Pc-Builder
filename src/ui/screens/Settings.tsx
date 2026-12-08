@@ -7,6 +7,7 @@ import { resetProfileData, saveNow } from '../../state/sim';
 import { sanitizeProfile, type Profile } from '../../state/store';
 import { Badge, Seg, Slider, Toggle } from '../common/ui';
 import { catalog } from '../../data/catalog';
+import { Icon } from '../common/Icon';
 
 type Tab = 'graphics' | 'audio' | 'workshop' | 'hardware' | 'data';
 
@@ -78,7 +79,7 @@ export function SettingsScreen() {
     <div className="page settings">
       <header className="page-head">
         <button className="icon-btn" onClick={() => actions.go('menu')} aria-label="Menu">
-          ←
+          <Icon name="back" />
         </button>
         <h2>Settings</h2>
       </header>
@@ -130,7 +131,7 @@ export function SettingsScreen() {
           />
           <Toggle label="Show FPS counter" value={st.showFps} onChange={(v) => set({ showFps: v })} />
           <p className="tiny muted">
-            Device: {dev.cls} · {dev.gpuName} · WebGL2 {dev.webgl2 ? '✓' : '✕'} · display ~{refresh} Hz. Rendering uses WebGL2 (WebGPU is not used yet).
+            Device: {dev.cls} · {dev.gpuName} · WebGL2 {dev.webgl2 ? 'yes' : 'no'} · display ~{refresh} Hz. Rendering uses WebGL2 (WebGPU is not used yet).
           </p>
         </section>
       )}
@@ -152,7 +153,7 @@ export function SettingsScreen() {
               return (
                 <button key={t.id} className={st.theme === t.id ? 'on' : ''} disabled={!unlocked} onClick={() => set({ theme: t.id as ThemeId, accent: t.accent })}>
                   <b>{t.name}</b>
-                  <small>{unlocked ? 'unlocked' : `🔒 level ${t.unlockLevel}`}</small>
+                  <small>{unlocked ? 'unlocked' : <><Icon name="lock" size={12} /> level {t.unlockLevel}</>}</small>
                 </button>
               );
             })}

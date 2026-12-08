@@ -5,6 +5,7 @@ import { GAMES, type Preset, type Resolution } from '../../core/performance';
 import { BiosPanel } from '../panels/BuildPanels';
 import { Bar, Seg, useLayout } from '../common/ui';
 import { LineChart, SERIES_1, SERIES_2 } from '../common/LineChart';
+import { Icon } from '../common/Icon';
 
 const TESTS: { id: BenchKind; name: string; desc: string }[] = [
   { id: 'gaming', name: 'Gaming', desc: 'Average FPS, 1% lows, usage, temperatures & power' },
@@ -33,12 +34,12 @@ export function BenchScreen() {
     <div className={`hud bench ${layout}`}>
       <header className="topbar">
         <button className="icon-btn" onClick={() => actions.go('workshop')} aria-label="Back">
-          ←
+          <Icon name="back" />
         </button>
         <h2>Benchmark Lab</h2>
         <span className="sim-tag">SIMULATED RESULTS</span>
         <div className="grow" />
-        <button onClick={powerButton}>{power === 'off' ? '⏻ Power on' : '⏻ Shut down'}</button>
+        <button onClick={powerButton}><Icon name="power" /> {power === 'off' ? 'Power on' : 'Shut down'}</button>
       </header>
       <aside className="side left bench-controls">
         <div className="panel-pad">
@@ -78,7 +79,7 @@ export function BenchScreen() {
               <div className="row">
                 {!bench ? (
                   <button className="primary big" onClick={() => startBench(kind, game, res, preset)}>
-                    ▶ Run {TESTS.find((t) => t.id === kind)?.name}
+                    <Icon name="play" /> Run {TESTS.find((t) => t.id === kind)?.name}
                   </button>
                 ) : (
                   <button className="danger" onClick={cancelBench}>

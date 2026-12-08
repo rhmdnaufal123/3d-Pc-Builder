@@ -8,6 +8,7 @@ import { ProductPreview } from '../../engine/preview';
 import { Badge, Modal, Thumb, useLayout } from '../common/ui';
 import { ItemSpecs, specRows } from '../panels/Detail';
 import { maxTier } from '../../game/career';
+import { Icon } from '../common/Icon';
 
 type Sort = 'price-asc' | 'price-desc' | 'perf' | 'newest' | 'name';
 
@@ -175,9 +176,9 @@ function Cart({ onClose }: { onClose: () => void }) {
               <Thumb item={it} size={40} />
               <span className="grow">{it.name}</span>
               <div className="qty">
-                <button onClick={() => actions.setCartQty(id, n - 1)}>−</button>
+                <button onClick={() => actions.setCartQty(id, n - 1)} aria-label="Less"><Icon name="minus" size={14} /></button>
                 <b>{n}</b>
-                <button onClick={() => actions.setCartQty(id, n + 1)}>+</button>
+                <button onClick={() => actions.setCartQty(id, n + 1)} aria-label="More"><Icon name="plus" size={14} /></button>
               </div>
               <span className="price">{formatPrice(actions.price(id) * n)}</span>
             </li>
@@ -244,12 +245,12 @@ export function StoreScreen() {
     <div className="page store">
       <header className="page-head">
         <button className="icon-btn" onClick={() => actions.go('workshop')} aria-label="Back to workshop">
-          ←
+          <Icon name="back" />
         </button>
         <h2>Hardware Store</h2>
         {mode === 'career' && career && (
           <span className="money">
-            💰 {formatPrice(career.money)} · Day {career.day} · tier ≤ {tier}
+            <Icon name="wallet" size={15} /> {formatPrice(career.money)} · Day {career.day} · tier ≤ {tier}
           </span>
         )}
         <div className="grow" />
@@ -257,7 +258,7 @@ export function StoreScreen() {
           Compare ({compare.length})
         </button>
         <button className="primary" onClick={() => setShowCart(true)}>
-          🛒 {cartCount}
+          <Icon name="cart" /> {cartCount}
         </button>
       </header>
       <div className="store-search">
@@ -269,7 +270,7 @@ export function StoreScreen() {
           All
         </button>
         <button className={cat === 'deals' ? 'on' : ''} onClick={() => setCat('deals')}>
-          🔥 Deals
+          <Icon name="tag" size={14} /> Deals
         </button>
         {CATEGORIES.map((c) => (
           <button key={c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>
@@ -302,8 +303,8 @@ export function StoreScreen() {
           <label>
             Sort
             <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="price-asc">Price ↑</option>
-              <option value="price-desc">Price ↓</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
               <option value="perf">Performance</option>
               <option value="newest">Newest</option>
               <option value="name">Name</option>
@@ -340,7 +341,7 @@ export function StoreScreen() {
                 </div>
                 <div className="row wrap tiny">
                   {mode === 'career' && <Badge kind={stock > 0 ? 'muted' : 'bad'}>{stock > 0 ? `${stock} left` : 'sold out'}</Badge>}
-                  {locked && <Badge kind="bad">🔒 Lv {(i.tier - 1) * 2 + 1}</Badge>}
+                  {locked && <Badge kind="bad"><Icon name="lock" size={11} /> Lv {(i.tier - 1) * 2 + 1}</Badge>}
                   {!['monitor', 'peripheral'].includes(i.category) && !fit.ok && <Badge kind="bad">no fit</Badge>}
                 </div>
               </div>
@@ -353,7 +354,7 @@ export function StoreScreen() {
                   actions.addToCart(i.id);
                 }}
               >
-                +
+                <Icon name="plus" />
               </button>
             </article>
           );

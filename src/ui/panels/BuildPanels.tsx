@@ -10,6 +10,7 @@ import { formatPrice } from '../../data/catalog';
 import { Badge, Bar, Seg, Slider, Toggle, tempColor } from '../common/ui';
 import { setUi, useUi } from '../common/uiState';
 import { enterBios, installOs, powerButton, saveAndExit } from '../../state/sim';
+import { Icon } from '../common/Icon';
 
 // ---------------------------------------------------------------- checklist
 
@@ -63,7 +64,7 @@ export function ChecklistPanel() {
       <ul className="checklist">
         {steps.map((s) => (
           <li key={s.label} className={s.ok ? 'ok' : s.optional ? 'opt' : ''} onClick={() => s.slot && actions.select({ kind: 'slot', slot: s.slot })}>
-            <span>{s.ok ? '✓' : '○'}</span> {s.label}
+            <span>{s.ok ? <Icon name="check" size={14} /> : <Icon name="circle" size={14} />}</span> {s.label}
           </li>
         ))}
       </ul>
@@ -208,8 +209,8 @@ export function RgbPanel() {
           small
           value={rgb.direction}
           options={[
-            { v: 1, label: '↑ Up' },
-            { v: -1, label: '↓ Down' },
+            { v: 1, label: 'Up' },
+            { v: -1, label: 'Down' },
           ]}
           onChange={(v) => actions.rgb({ direction: v })}
         />

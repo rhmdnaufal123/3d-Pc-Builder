@@ -261,7 +261,7 @@ export function unlock(id: string) {
   if (!a) return;
   patchProfile((pp) => ({ achievements: [...pp.achievements, id] }));
   sfx('unlock');
-  toast(`${a.icon} Achievement: ${a.title} (+${a.xp} XP)`, 'success');
+  toast(`Achievement unlocked: ${a.title} (+${a.xp} XP)`, 'success');
   addXp(a.xp);
 }
 

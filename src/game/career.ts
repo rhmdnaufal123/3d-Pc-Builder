@@ -116,7 +116,7 @@ export function generateOrders(state: CareerState, count: number): Order[] {
 export function newCareer(seed = Date.now() % 1e9): CareerState {
   const s: CareerState = {
     day: 1,
-    money: 1500,
+    money: 2500,
     reputation: 10,
     xp: 0,
     inventory: {},

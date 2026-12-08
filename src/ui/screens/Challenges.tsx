@@ -2,6 +2,7 @@ import { actions, useGame } from '../../state/store';
 import { CHALLENGES, dailyChallenge } from '../../game/challenges';
 import { describeRequirement } from '../../game/evaluate';
 import { Badge, Stars } from '../common/ui';
+import { Icon } from '../common/Icon';
 
 export function ChallengesScreen() {
   const best = useGame((s) => s.profile.challengeBest);
@@ -13,7 +14,7 @@ export function ChallengesScreen() {
     <div className="page">
       <header className="page-head">
         <button className="icon-btn" onClick={() => actions.go('menu')} aria-label="Menu">
-          ←
+          <Icon name="back" />
         </button>
         <h2>Challenges</h2>
         <div className="grow" />

@@ -14,6 +14,7 @@ import { SettingsScreen } from './ui/screens/Settings';
 import { AchievementsScreen } from './ui/screens/Achievements';
 import { Dialogs } from './ui/panels/Dialogs';
 import { audio } from './audio/audio';
+import { Logo } from './ui/common/Icon';
 
 /** Screens drawn over the 3D view as full-screen pages (3D is throttled behind them). */
 const FULL_PAGES = new Set(['store', 'career', 'challenges', 'settings', 'achievements']);
@@ -100,7 +101,7 @@ export function App() {
       <Viewport />
       {!ready ? (
         <div className="loading">
-          <div className="logo-mark" />
+          <Logo size={56} spin />
           <p>Loading workshop…</p>
         </div>
       ) : (

@@ -15,15 +15,16 @@ import { BiosPanel, CablesPanel, ChecklistPanel, RgbPanel, StatusPanel } from '.
 import { Badge, Modal, Seg, tempColor, useLayout } from '../common/ui';
 import { setUi, useUi, type PanelTab } from '../common/uiState';
 import { audio } from '../../audio/audio';
+import { Icon, type IconName } from '../common/Icon';
 
-const TABS: { id: PanelTab; label: string; icon: string }[] = [
-  { id: 'parts', label: 'Parts', icon: '🧩' },
-  { id: 'details', label: 'Details', icon: 'ℹ️' },
-  { id: 'check', label: 'Check', icon: '✅' },
-  { id: 'cables', label: 'Cables', icon: '🔌' },
-  { id: 'rgb', label: 'RGB', icon: '🌈' },
-  { id: 'status', label: 'Thermals', icon: '🌡️' },
-  { id: 'bios', label: 'Power', icon: '⏻' },
+const TABS: { id: PanelTab; label: string; icon: IconName }[] = [
+  { id: 'parts', label: 'Parts', icon: 'parts' },
+  { id: 'details', label: 'Details', icon: 'info' },
+  { id: 'check', label: 'Check', icon: 'list' },
+  { id: 'cables', label: 'Cables', icon: 'plug' },
+  { id: 'rgb', label: 'RGB', icon: 'light' },
+  { id: 'status', label: 'Thermals', icon: 'thermo' },
+  { id: 'bios', label: 'Power', icon: 'power' },
 ];
 
 function PanelBody({ tab }: { tab: PanelTab }) {
@@ -193,16 +194,20 @@ function TopBar({ compact }: { compact: boolean }) {
   return (
     <header className="topbar">
       <button className="icon-btn" onClick={() => actions.go('menu')} aria-label="Main menu">
-        ☰
+        <Icon name="menu" />
       </button>
       <input className="build-name" value={b.name} onChange={(e) => actions.rename(e.target.value)} aria-label="Build name" />
       {!compact && <Badge kind="info">{mode === 'sandbox' ? 'Sandbox' : mode === 'career' ? `Career · Day ${career?.day}` : `Challenge · ${CHALLENGES.find((c) => c.id === challengeId)?.title ?? ''}`}</Badge>}
-      <Badge kind={status === 'compatible' ? 'ok' : status === 'warning' ? 'warn' : 'bad'}>{status === 'compatible' ? '✓' : status === 'warning' ? '!' : '✕'}{compact ? '' : ` ${status}`}</Badge>
+{!b.caseId ? (
+        <Badge kind="muted">empty</Badge>
+      ) : (
+        <Badge kind={status === 'compatible' ? 'ok' : status === 'warning' ? 'warn' : 'bad'}>{status === 'compatible' ? <Icon name="check" size={12} /> : status === 'warning' ? '!' : <Icon name="close" size={12} />}{compact ? '' : ` ${status}`}</Badge>
+      )}
       <span className={`cost ${order && cost > order.budget ? 'bad-text' : ''}`}>
         {formatPrice(cost)}
         {order ? ` / ${formatPrice(order.budget)}` : ''}
       </span>
-      {mode === 'career' && career && <span className="money">💰 {formatPrice(career.money)}</span>}
+      {mode === 'career' && career && <span className="money"><Icon name="wallet" size={15} /> {formatPrice(career.money)}</span>}
       {r && power !== 'off' && (
         <span className="temps">
           <b style={{ color: tempColor(r.cpuTemp) }}>CPU {r.cpuTemp.toFixed(0)}°</b> <b style={{ color: tempColor(r.gpuTemp) }}>GPU {r.gpuTemp.toFixed(0)}°</b>
@@ -211,19 +216,19 @@ function TopBar({ compact }: { compact: boolean }) {
       {showFps && <span className="fps">{fps.toFixed(0)} fps</span>}
       <div className="grow" />
       <nav className="topnav">
-        <button onClick={() => actions.go('store')}>🛒{compact ? '' : ' Store'}</button>
-        <button onClick={() => actions.go('bench')}>📊{compact ? '' : ' Benchmark'}</button>
-        <button onClick={() => actions.go('showcase')}>📸{compact ? '' : ' Showcase'}</button>
-        {mode === 'career' && <button onClick={() => actions.go('career')}>💼{compact ? '' : ' Career'}</button>}
+        <button onClick={() => actions.go('store')}><Icon name="cart" />{compact ? '' : ' Store'}</button>
+        <button onClick={() => actions.go('bench')}><Icon name="chart" />{compact ? '' : ' Benchmark'}</button>
+        <button onClick={() => actions.go('showcase')}><Icon name="image" />{compact ? '' : ' Showcase'}</button>
+        {mode === 'career' && <button onClick={() => actions.go('career')}><Icon name="briefcase" />{compact ? '' : ' Career'}</button>}
       </nav>
     </header>
   );
 }
 
-function ToolButton({ icon, label, onClick, active, disabled, title, compact }: { icon: string; label: string; onClick: () => void; active?: boolean; disabled?: boolean; title?: string; compact?: boolean }) {
+function ToolButton({ icon, label, onClick, active, disabled, title, compact }: { icon: IconName; label: string; onClick: () => void; active?: boolean; disabled?: boolean; title?: string; compact?: boolean }) {
   return (
     <button className={`tool ${active ? 'on' : ''}`} onClick={onClick} disabled={disabled} title={title ?? label} aria-label={label}>
-      <span className="ti">{icon}</span>
+      <span className="ti"><Icon name={icon} size={20} /></span>
       {!compact && <span className="tl">{label}</span>}
     </button>
   );
@@ -253,12 +258,12 @@ function Toolbar({ compact }: { compact: boolean }) {
   };
   return (
     <div className="toolbar">
-      <ToolButton compact={compact} icon="⏻" label={power === 'off' ? 'Power on' : 'Power off'} active={power !== 'off'} onClick={powerButton} />
-      <ToolButton compact={compact} icon="🪟" label={b.panelOn ? 'Open panel' : 'Close panel'} disabled={!b.caseId} onClick={() => actions.panel(!b.panelOn)} />
-      <ToolButton compact={compact} icon="↶" label="Undo" disabled={!past} onClick={actions.undo} />
-      <ToolButton compact={compact} icon="↷" label="Redo" disabled={!future} onClick={actions.redo} />
+      <ToolButton compact={compact} icon="power" label={power === 'off' ? 'Power on' : 'Power off'} active={power !== 'off'} onClick={powerButton} />
+      <ToolButton compact={compact} icon="panel" label={b.panelOn ? 'Open panel' : 'Close panel'} disabled={!b.caseId} onClick={() => actions.panel(!b.panelOn)} />
+      <ToolButton compact={compact} icon="undo" label="Undo" disabled={!past} onClick={actions.undo} />
+      <ToolButton compact={compact} icon="redo" label="Redo" disabled={!future} onClick={actions.redo} />
       <div className="tool-wrap">
-        <ToolButton compact={compact} icon="🎥" label="Camera" active={camOpen} onClick={() => setCamOpen(!camOpen)} />
+        <ToolButton compact={compact} icon="video" label="Camera" active={camOpen} onClick={() => setCamOpen(!camOpen)} />
         {camOpen && (
           <div className="popover">
             <div className="pop-title">Views</div>
@@ -277,7 +282,7 @@ function Toolbar({ compact }: { compact: boolean }) {
           </div>
         )}
       </div>
-      <ToolButton compact={compact} icon="💨" label="Airflow" active={airflow} onClick={actions.toggleAirflow} />
+      <ToolButton compact={compact} icon="wind" label="Airflow" active={airflow} onClick={actions.toggleAirflow} />
       <div className="assist">
         <Seg<AssistMode>
           small
@@ -290,11 +295,11 @@ function Toolbar({ compact }: { compact: boolean }) {
           onChange={(v) => actions.setSettings({ assist: v })}
         />
       </div>
-      {assist === 'auto' && <ToolButton compact={compact} icon="⚙️" label="Finish build" disabled={isAssembling() || !b.caseId} title="Paste, screws, cables, BIOS update and panel" onClick={finishAssembly} />}
-      {mode === 'sandbox' && <ToolButton compact={compact} icon="⚡" label="Quick build" onClick={() => setUi({ quickBuild: true })} />}
-      {mode === 'sandbox' && <ToolButton compact={compact} icon="📁" label="Builds" onClick={() => setUi({ savedBuilds: true })} />}
-      {mode === 'career' && career?.activeOrderId && <ToolButton compact={compact} icon="📦" label="Deliver" onClick={actions.deliver} />}
-      {mode === 'challenge' && <ToolButton compact={compact} icon="🏁" label="Submit" onClick={actions.submitChallenge} />}
+      {assist === 'auto' && <ToolButton compact={compact} icon="cog" label="Finish build" disabled={isAssembling() || !b.caseId} title="Paste, screws, cables, BIOS update and panel" onClick={finishAssembly} />}
+      {mode === 'sandbox' && <ToolButton compact={compact} icon="bolt" label="Quick build" onClick={() => setUi({ quickBuild: true })} />}
+      {mode === 'sandbox' && <ToolButton compact={compact} icon="folder" label="Builds" onClick={() => setUi({ savedBuilds: true })} />}
+      {mode === 'career' && career?.activeOrderId && <ToolButton compact={compact} icon="box" label="Deliver" onClick={actions.deliver} />}
+      {mode === 'challenge' && <ToolButton compact={compact} icon="flag" label="Submit" onClick={actions.submitChallenge} />}
     </div>
   );
 }
@@ -316,7 +321,7 @@ function QuickBuild() {
               close();
               actions.newBuild();
               actions.rename(p.name);
-              autoAssemble(p.parts, () => toast(`${p.name} assembled. Press ⏻ to power it on.`, 'success'));
+              autoAssemble(p.parts, () => toast(`${p.name} assembled. Press Power to turn it on.`, 'success'));
             }}
           >
             <b>{p.name}</b>
@@ -433,7 +438,7 @@ function BottomSheet() {
             onClick={() => setUi({ tab: t.id, sheet: sheet === 'min' ? 'half' : sheet })}
             aria-label={t.label}
           >
-            <span>{t.icon}</span>
+            <Icon name={t.icon} size={20} />
             <small>{t.label}</small>
           </button>
         ))}

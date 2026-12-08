@@ -3,6 +3,7 @@ import { useGame } from '../../state/store';
 import { cachedThumb, thumbnail } from '../../engine/preview';
 import type { HardwareItem } from '../../types/hardware';
 import { audio } from '../../audio/audio';
+import { Icon } from './Icon';
 
 export type Layout = 'desktop' | 'tablet' | 'phone';
 
@@ -64,7 +65,7 @@ export function Modal({ title, onClose, children, wide, actions }: { title: stri
           <h2>{title}</h2>
           {onClose && (
             <button className="icon-btn" onClick={onClose} aria-label="Close">
-              ✕
+              <Icon name="close" />
             </button>
           )}
         </div>

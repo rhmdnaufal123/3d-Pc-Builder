@@ -255,7 +255,7 @@ export const M = {
   black: () => mat('#0f1012', 0.3, 0.5),
 };
 
-export function glassMaterial(tint = '#9fb4c8'): THREE.MeshPhysicalMaterial {
+export function glassMaterial(tint = '#5d6b78'): THREE.MeshPhysicalMaterial {
   const key = 'glass-' + tint;
   const hit = matCache.get(key);
   if (hit) return hit as THREE.MeshPhysicalMaterial;
@@ -265,10 +265,10 @@ export function glassMaterial(tint = '#9fb4c8'): THREE.MeshPhysicalMaterial {
     roughness: 0.04,
     transmission: 0,
     transparent: true,
-    opacity: 0.16,
-    clearcoat: 1,
-    clearcoatRoughness: 0.03,
-    envMapIntensity: 1.4,
+    opacity: 0.1,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.45,
     side: THREE.DoubleSide,
     depthWrite: false,
   });

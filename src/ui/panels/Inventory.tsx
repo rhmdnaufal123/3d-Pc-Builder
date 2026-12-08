@@ -7,6 +7,7 @@ import { canInstall, itemFitsBuild } from '../../core/compatibility';
 import { Badge, Thumb } from '../common/ui';
 import { audio } from '../../audio/audio';
 import type { DragCandidate } from '../../engine/Engine';
+import { Icon } from '../common/Icon';
 
 const BUILD_CATS: Category[] = CATEGORIES.filter((c) => c !== 'monitor' && c !== 'peripheral');
 
@@ -157,7 +158,7 @@ export function InventoryPanel({ compact }: { compact?: boolean }) {
               onPointerCancel={onCancel}
               onClick={(e) => e.stopPropagation()}
             >
-              ⠿
+              <Icon name="grip" />
             </button>
           </div>
         ))}

@@ -1,6 +1,7 @@
 import { actions, useGame } from '../../state/store';
 import { formatPrice } from '../../data/catalog';
 import { Modal, Stars } from '../common/ui';
+import { Icon } from '../common/Icon';
 
 export function Dialogs() {
   const d = useGame((s) => s.dialog);
@@ -60,7 +61,7 @@ export function Dialogs() {
           <ul className="checklist">
             {r.lines.map((l) => (
               <li key={l.label} className={l.ok ? 'ok' : 'fail'}>
-                <span>{l.ok ? '✓' : '✕'}</span> {l.label} <small className="muted">({l.value})</small>
+                <span>{l.ok ? <Icon name="check" size={14} /> : <Icon name="close" size={14} />}</span> {l.label} <small className="muted">({l.value})</small>
               </li>
             ))}
           </ul>
@@ -89,7 +90,7 @@ export function Dialogs() {
           <ul className="checklist">
             {r.lines.map((l) => (
               <li key={l.label} className={l.ok ? 'ok' : 'fail'}>
-                <span>{l.ok ? '✓' : '✕'}</span> {l.label} <small className="muted">({l.value})</small>
+                <span>{l.ok ? <Icon name="check" size={14} /> : <Icon name="close" size={14} />}</span> {l.label} <small className="muted">({l.value})</small>
               </li>
             ))}
           </ul>

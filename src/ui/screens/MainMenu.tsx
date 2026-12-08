@@ -3,6 +3,7 @@ import { actions, level, useGame } from '../../state/store';
 import { levelFromXp, xpForLevel } from '../../game/career';
 import { formatPrice } from '../../data/catalog';
 import { dailyChallenge } from '../../game/challenges';
+import { Logo } from '../common/Icon';
 
 export function MainMenu() {
   const profile = useGame((s) => s.profile);
@@ -23,7 +24,7 @@ export function MainMenu() {
     <div className="menu">
       <div className="menu-panel">
         <div className="brand">
-          <div className="logo-mark" />
+          <Logo size={52} />
           <div>
             <h1>PC Builder Simulator 3D</h1>
             <p className="muted">Build, wire, boot, benchmark and show off real-world hardware.</p>
@@ -51,7 +52,7 @@ export function MainMenu() {
           </button>
           <button className="big" onClick={() => actions.go('challenges')}>
             <b>Challenges</b>
-            <small>Daily: {daily.challenge.title}{profile.dailyDone === daily.key ? ' ✓' : ''}</small>
+            <small>Daily: {daily.challenge.title}{profile.dailyDone === daily.key ? ' (done)' : ''}</small>
           </button>
           <div className="menu-row">
             <button onClick={() => actions.go('store')}>Hardware Store</button>

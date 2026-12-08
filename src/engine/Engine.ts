@@ -278,8 +278,10 @@ export class Engine {
       this.insertAnims.push({ obj, from: to.clone().add(dir), to, t: 0 });
       obj.position.copy(to).add(dir);
     }
+    const newCase = now.has('case') && !before.has('case');
     this.knownSlots = now;
     this.updateFocus();
+    if (newCase) this.cam.preset('default', 1);
     if (this.live) this.configureAirflow(b);
   }
 

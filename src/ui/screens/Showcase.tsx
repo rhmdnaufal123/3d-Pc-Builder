@@ -6,6 +6,7 @@ import { powerButton } from '../../state/sim';
 import { Seg, Toggle } from '../common/ui';
 import { audio } from '../../audio/audio';
 import type { RgbMode } from '../../core/build';
+import { Icon } from '../common/Icon';
 
 export function Showcase() {
   const engine = useGame((s) => s.engine);
@@ -72,13 +73,13 @@ export function Showcase() {
     <div className="hud showcase">
       <header className="topbar">
         <button className="icon-btn" onClick={() => actions.go('workshop')} aria-label="Back">
-          ←
+          <Icon name="back" />
         </button>
         <h2>Showcase Studio</h2>
         <div className="grow" />
         <button onClick={() => setHideUi(true)}>Hide UI</button>
         <button className="primary" onClick={capture}>
-          📸 Capture
+          <Icon name="camera" /> Capture
         </button>
       </header>
       <div className="showcase-bar">

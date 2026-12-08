@@ -186,16 +186,15 @@ h4 {
   padding: 2em;
   z-index: 50;
 }
-.logo-mark {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto;
-  border-radius: 14px;
-  background: conic-gradient(from 140deg, var(--accent), #00d0ff, #ff2bd6, var(--accent));
-  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 60%, transparent);
+.logo {
+  display: block;
+  margin: 0 auto 0.6em;
+  flex-shrink: 0;
 }
-.loading .logo-mark {
-  animation: spin 2s linear infinite;
+.loading .logo.spin .logo-fan {
+  stroke-dasharray: 26 12;
+  transform-origin: 24px 28px;
+  animation: spin 1.2s linear infinite;
 }
 @keyframes spin {
   to {
@@ -1097,9 +1096,8 @@ table.specs {
   align-items: center;
   margin-bottom: 1em;
 }
-.brand .logo-mark {
+.brand .logo {
   margin: 0;
-  flex-shrink: 0;
 }
 .brand h1 {
   font-size: 1.7em;
@@ -1682,4 +1680,81 @@ textarea.json {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* toolbar must stay one row on narrow screens (scrolls horizontally) */
+.toolbar .seg {
+  flex-wrap: nowrap;
+}
+.layout-phone .toolbar,
+.portrait.layout-tablet .toolbar {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.layout-phone .toolbar > *,
+.portrait.layout-tablet .toolbar > * {
+  flex-shrink: 0;
+}
+.layout-phone .tool {
+  min-height: 40px;
+  padding: 0.2em 0.3em;
+}
+.layout-phone .menu-panel {
+  width: 100%;
+}
+.layout-phone .brand h1 {
+  font-size: 1.35em;
+}
+
+/* line icons */
+.ico {
+  display: inline-block;
+  vertical-align: -0.22em;
+  flex-shrink: 0;
+}
+button .ico + *,
+button > .ico {
+  margin-right: 0.1em;
+}
+.icon-btn .ico {
+  margin: 0;
+}
+.topnav button,
+.page-head button,
+.stat.action,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.money {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.tool .ti {
+  display: flex;
+  height: 22px;
+  align-items: center;
+}
+.tool.on .ti {
+  color: var(--accent);
+}
+.tabs.icons button .ico {
+  margin: 2px 0;
+}
+.tabs.icons button.on .ico {
+  color: var(--accent);
+}
+.ach .icon {
+  color: var(--muted);
+}
+.ach.got .icon {
+  color: var(--accent);
+}
+.checklist li span .ico {
+  vertical-align: -0.15em;
+}
+.drag-handle .ico {
+  margin: 0;
 }
