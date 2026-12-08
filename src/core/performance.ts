@@ -58,6 +58,7 @@ export interface MemoryConfig {
   cas: number;
   capacity: number; // GB
   type: string;
+  rated?: number; // kit rated MT/s (XMP/EXPO)
 }
 
 export function memoryConfig(b: Build): MemoryConfig | null {
@@ -79,7 +80,7 @@ export function memoryConfig(b: Build): MemoryConfig | null {
     const bb = slots.some((s) => s >= 2);
     channels = a && bb ? 2 : 1;
   } else channels = Math.min(p.ram.length, p.mb.specs.memorySlots / 2);
-  return { channels, speed, cas, capacity, type };
+  return { channels, speed, cas, capacity, type, rated };
 }
 
 export interface CpuScores {

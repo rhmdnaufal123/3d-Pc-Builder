@@ -17,7 +17,7 @@ class AudioSystem {
   private noise: AudioBuffer | null = null;
   private fan: { src: AudioBufferSourceNode; filter: BiquadFilterNode; gain: GainNode; panner: PannerNode } | null = null;
   private pump: { osc: OscillatorNode; gain: GainNode } | null = null;
-  private ambience: GainNode | null = null;
+
   private analyser: AnalyserNode | null = null;
   private musicTimer = 0;
   private musicStep = 0;
@@ -272,7 +272,7 @@ class AudioSystem {
     g.gain.value = 0.08;
     src.connect(f).connect(g).connect(this.buses.ambient);
     src.start();
-    this.ambience = g;
+
   }
 
   /** Small generative lo-fi loop (84 BPM) scheduled ahead of time. */

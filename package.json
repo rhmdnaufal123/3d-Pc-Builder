@@ -12,7 +12,6 @@
     "validate:data": "vitest run src/core/__tests__/catalog.test.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "three": "^0.187.0",

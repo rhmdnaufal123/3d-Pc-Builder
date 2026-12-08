@@ -104,6 +104,10 @@ export class Engine {
   private canvas: HTMLCanvasElement;
   private drag: { ghost: THREE.Group; cands: (DragCandidate & { center: THREE.Vector3; obj: THREE.Mesh })[]; snapped: DragCandidate | null; itemId: string; assist: boolean } | null = null;
   assist: 'manual' | 'assisted' | 'auto' = 'assisted';
+  /** Optional per-frame beat source (music-reactive RGB). */
+  beatSource: ((dt: number) => number) | null = null;
+  /** Called each rendered frame with the camera (used for the spatial audio listener). */
+  onFrame: ((cam: THREE.PerspectiveCamera) => void) | null = null;
   private insertAnims: { obj: THREE.Object3D; from: THREE.Vector3; to: THREE.Vector3; t: number }[] = [];
   private knownSlots = new Set<string>();
   private pmrem: THREE.PMREMGenerator;
@@ -378,6 +382,7 @@ export class Engine {
       this.dynamicResolution();
     }
     this.update(dt);
+    this.onFrame?.(this.cam.camera);
     this.composer.render(dt);
   };
 
@@ -420,7 +425,7 @@ export class Engine {
     // RGB
     const tmp = new THREE.Color();
     const wp = new THREE.Vector3();
-    const beat = live?.beat ?? 0;
+    const beat = this.beatSource ? this.beatSource(dt) : live?.beat ?? 0;
     if (this.rgb) {
       for (const r of this.rig.rgbMeshes()) {
         const m = r.mesh.material as THREE.MeshStandardMaterial;
