@@ -4,6 +4,8 @@ Simulasi merakit PC 3D berbasis web (Three.js + WebGL2, React, TypeScript). Satu
 
 > Semua angka benchmark di game ini adalah **hasil simulasi** dari model performa dan termal berdasarkan spesifikasi publik. Angka-angka itu bukan hasil pengukuran nyata dan diberi label "simulated" di UI.
 
+**Main online:** https://rhmdnaufal123.github.io/3d-Pc-Builder/
+
 ## Menjalankan
 
 ```bash
@@ -14,7 +16,7 @@ npm run preview    # menyajikan dist/
 npm test           # unit test (core simulasi)
 ```
 
-`dist/` bisa di-host di hosting statis mana pun. Di ponsel atau tablet, pilih "Add to Home Screen" untuk memasangnya sebagai aplikasi.
+`dist/` bisa di-host di hosting statis mana pun. Setiap push ke `main` otomatis di-deploy ke GitHub Pages lewat `.github/workflows/pages.yml`. Di ponsel atau tablet, pilih "Add to Home Screen" untuk memasangnya sebagai aplikasi.
 
 ## Fitur yang sudah berfungsi
 
