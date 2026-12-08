@@ -1,0 +1,14 @@
+{
+  "name": "PC Builder Simulator 3D",
+  "short_name": "PC Builder 3D",
+  "description": "Build, wire, boot, benchmark and showcase PCs from real-world hardware in 3D.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
